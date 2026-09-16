@@ -1,0 +1,17 @@
+---
+import type { Experience } from '../lib/portfolio';
+interface Props { entries: Experience[] }
+const { entries } = Astro.props;
+---
+<ul class="entry-list" role="list">
+  {entries.map((entry) => (
+    <li class="entry">
+      <div class="entry-heading">
+        <div><h3>{entry.title}</h3><p class="organization">{entry.organization}</p></div>
+        <p class="date">{entry.period}</p>
+      </div>
+      <p class="prose">{entry.description}</p>
+      {entry.highlights && entry.highlights.length > 0 && <ul class="highlights prose">{entry.highlights.map((item) => <li>{item}</li>)}</ul>}
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../lib/portfolio';
+import { getLabels } from '../lib/labels';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  draft: boolean;
+}
+const { title, description, locale, draft } = Astro.props;
+const labels = getLabels(locale);
+---
+<!doctype html>
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {draft && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      // Run before paint; unavailable storage must not break the page.
+      try {
+        if (localStorage.getItem('personalspace-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{labels.skip}</a>
+    <div class="page-shell"><slot /></div>
+  </body>
+</html>

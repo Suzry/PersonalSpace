@@ -1,0 +1,79 @@
+---
+import type { Locale } from '../lib/portfolio';
+import { getLabels } from '../lib/labels';
+
+interface Props { username: string; locale: Locale }
+const { username, locale } = Astro.props;
+const labels = getLabels(locale);
+const profileUrl = `https://github.com/${encodeURIComponent(username)}?tab=overview`;
+// The hosted provider owns the contribution data and rendering in both themes.
+// GitHub usernames are case-insensitive; use one canonical provider cache key.
+const account = encodeURIComponent(username.toLowerCase());
+const chartUrl = `https://gh-heat.anishroy.com/api/${account}/svg?theme=green&cellSize=10&cellGap=3&padding=14&fontSize=12&radius=2&borderWidth=0&showLegend=false`;
+const lightChartUrl = `${chartUrl}&darkMode=false&colors=eff2f5,aceebb,4ac26b,2da44e,116329&bg=%23ffffff`;
+const darkChartUrl = `${chartUrl}&darkMode=true&colors=161b22,0e4429,006d32,26a641,39d353&bg=%230d1117`;
+---
+<figure class="github-activity" data-github-activity data-account={account} data-locale={locale} data-total-label={labels.contributionsYear}>
+  <figcaption class="github-activity-header">
+    <span class="github-total" aria-live="polite">{labels.contributionsYearFallback}</span>
+    <a class="github-profile-link" href={profileUrl}>{labels.githubProfile}<span aria-hidden="true"> ↗</span></a>
+  </figcaption>
+  <div class="github-calendar-frame">
+    <div class="github-calendar-scroll" tabindex="0" role="region" aria-label={labels.contributionChart} dir="ltr">
+      <a class="github-chart-link" href={profileUrl}>
+        <img
+          class="github-chart github-chart-light"
+          src={lightChartUrl}
+          alt={`${labels.contributionChart}: ${username}`}
+          width="730"
+          height="122"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+        <img
+          class="github-chart github-chart-dark"
+          src={darkChartUrl}
+          alt={`${labels.contributionChart}: ${username}`}
+          width="730"
+          height="122"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </a>
+    </div>
+    <div class="github-calendar-footer">
+      <a href="https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference">{labels.countContributions}</a>
+      <div class="github-legend" aria-label={labels.contributionLevels}>
+        <span>{labels.less}</span>
+        <span class="github-legend-cells" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((level) => <span class={`github-level-${level}`} />)}
+        </span>
+        <span>{labels.more}</span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  // Use only the headline total from this response; the calendar remains a hosted image.
+  for (const activity of document.querySelectorAll<HTMLElement>('[data-github-activity]')) {
+    const { account, locale, totalLabel } = activity.dataset;
+    const totalElement = activity.querySelector('.github-total');
+    if (!account || !totalElement || !totalLabel) continue;
+    fetch(`https://github-contributions-api.jogruber.de/v4/${account}?y=last`, {
+      signal: AbortSignal.timeout(8000),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Contribution total unavailable');
+        const data = await response.json();
+        const total = data?.total?.lastYear;
+        if (!Number.isSafeInteger(total) || total < 0) return;
+        totalElement.textContent = totalLabel.replace('{count}', new Intl.NumberFormat(locale).format(total));
+      })
+      .catch(() => { /* Keep the descriptive heading when the service is unavailable. */ });
+  }
+</script>

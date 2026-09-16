@@ -1,0 +1,105 @@
+---
+import Page from '../layouts/Page.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Section from '../components/Section.astro';
+import LinkList from '../components/LinkList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import { portfolio as profile } from '../data/portfolio';
+import { validatePortfolio } from '../lib/portfolio';
+import { getLabels } from '../lib/labels';
+
+validatePortfolio(profile);
+const labels = getLabels(profile.locale);
+const identity = profile.name || 'PersonalSpace';
+const hasContact = Boolean(profile.contact?.links.length);
+const hasActivity = Boolean(profile.githubUsername);
+const navigation = [
+  { id: 'about', label: labels.about, visible: Boolean(profile.name) },
+  { id: 'experience', label: labels.experience, visible: profile.experience.length > 0 },
+  { id: 'education', label: labels.education, visible: profile.education.length > 0 },
+  { id: 'projects', label: labels.projects, visible: profile.projects.length > 0 },
+  { id: 'activity', label: labels.activity, visible: hasActivity },
+  { id: 'writing', label: labels.writing, visible: profile.writing.length > 0 },
+  { id: 'contact', label: labels.contact, visible: hasContact },
+].filter((item) => item.visible);
+const description = profile.introduction[0] || labels.draftIntro;
+const dateFormat = new Intl.DateTimeFormat(profile.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const writing = [...profile.writing].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Page title={profile.focus ? `${identity} — ${profile.focus}` : identity} description={description} locale={profile.locale} draft={profile.draft}>
+  <header class="site-header">
+    <a class="identity" href="#about">{profile.initials || identity}</a>
+    {navigation.length > 0 && (
+      <nav aria-label={labels.navigation}>
+        <ul role="list">{navigation.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}</ul>
+      </nav>
+    )}
+    <ThemeToggle label={labels.theme} />
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="introduction" id="about" aria-labelledby="intro-heading">
+      {profile.draft && <p class="eyebrow">{labels.draft}</p>}
+      <div class="intro-layout">
+        {profile.portrait && <img class="portrait" src={profile.portrait.src} alt={profile.portrait.alt} width="104" height="104" decoding="async" />}
+        <div class="intro-copy">
+          <h1 id="intro-heading">{profile.name || labels.draftTitle}</h1>
+          {profile.focus && <p class="lead professional-focus">{profile.focus}</p>}
+          {profile.location && <p class="metadata location">{profile.location}</p>}
+          <div class="intro-prose prose">
+            {(profile.introduction.length ? profile.introduction : [labels.draftIntro]).map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <LinkList links={profile.links} />
+          {profile.resume && <a class="button resume" href={profile.resume.href}>{profile.resume.label}</a>}
+        </div>
+      </div>
+      {profile.draft && !profile.name && <p class="draft-note metadata">{labels.draftNote}</p>}
+    </section>
+
+    {profile.experience.length > 0 && <Section id="experience" title={labels.experience}><ExperienceList entries={profile.experience} /></Section>}
+    {profile.education.length > 0 && <Section id="education" title={labels.education}><ExperienceList entries={profile.education} /></Section>}
+
+    {profile.projects.length > 0 && (
+      <Section id="projects" title={labels.projects}>
+        <ul class="entry-list project-list" role="list">
+          {profile.projects.map((project) => (
+            <li class="entry">
+              <h3>{project.title}</h3>
+              <p class="prose">{project.description}</p>
+              {project.technologies && project.technologies.length > 0 && <p class="metadata technologies">{project.technologies.join(' · ')}</p>}
+              <LinkList links={project.links ?? []} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {profile.githubUsername && <Section id="activity" title={labels.activity}><GitHubActivity username={profile.githubUsername} locale={profile.locale} /></Section>}
+
+    {writing.length > 0 && (
+      <Section id="writing" title={labels.writing}>
+        <ul class="entry-list writing-list" role="list">
+          {writing.map((entry) => (
+            <li class="entry-heading">
+              <div><h3><a href={entry.href}>{entry.title}</a></h3>{entry.publication && <p class="metadata">{entry.publication}</p>}</div>
+              <time class="date" datetime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {hasContact && profile.contact && (
+      <Section id="contact" title={labels.contact}>
+        <p class="prose">{profile.contact.text}</p>
+        <LinkList links={profile.contact.links} />
+      </Section>
+    )}
+  </main>
+
+  <footer class="site-footer">
+    <span>{identity}</span>
+    {profile.draft && <span>{labels.footer}</span>}
+  </footer>
+</Page>
