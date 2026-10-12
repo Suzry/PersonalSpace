@@ -1,0 +1,42 @@
+---
+import { site, ui, type Locale } from '../data/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const ar = locale === 'ar';
+const layers = [
+  { name: ar ? 'الواجهة' : 'Interface', detail: 'React · TypeScript', number: '01' },
+  { name: ar ? 'منطق النظام' : 'Application', detail: 'Spring Boot · NestJS', number: '02' },
+  { name: ar ? 'البيانات' : 'Data', detail: 'PostgreSQL · Python', number: '03' },
+];
+---
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-upper">
+    <span class="eyebrow"><i class="eyebrow-stroke"></i>{t.heroEyebrow}</span>
+    <span class="availability"><i></i>{ar ? 'متاح للفرص المناسبة' : 'OPEN TO OPPORTUNITIES'}</span>
+  </div>
+  <div class="signature-hero-grid">
+    <div class="signature-hero-copy">
+      <h1 id="hero-title"><span>{t.heroA}</span><span class="hero-accent">{t.heroB}</span></h1>
+      <div class="hero-lower">
+        <p>{t.heroDescription}</p>
+        <div class="hero-actions">
+          <a class="button-dark" href="#work">{t.heroPrimary}<span aria-hidden="true">↗</span></a>
+          <a class="button-quiet" href={site.github} target="_blank" rel="noopener noreferrer">{t.heroSecondary} ↗</a>
+        </div>
+      </div>
+    </div>
+    <figure class="connected-panel" aria-labelledby="connected-title">
+      <figcaption class="connected-panel-heading"><span id="connected-title">{ar ? 'أنظمة مترابطة' : 'CONNECTED SYSTEMS'}</span><span aria-hidden="true">M/F — 01</span></figcaption>
+      <div class="connected-layers">
+        {layers.map((layer) => <div class="connected-layer">
+          <span class="layer-number" aria-hidden="true">{layer.number}</span>
+          <div><h2>{layer.name}</h2><p dir="ltr">{layer.detail}</p></div>
+          <span class="layer-port" aria-hidden="true"></span>
+        </div>)}
+      </div>
+      <div class="connected-panel-footer"><span>{ar ? 'من الواجهة إلى البيانات' : 'FROM INTERFACE TO DATA'}</span><span aria-hidden="true">↳</span></div>
+    </figure>
+  </div>
+  <div class="hero-footer"><span>{t.scroll}</span><span class="connected-mini" aria-hidden="true"><i></i><i></i><i></i></span><span>001 — 003</span></div>
+</section>

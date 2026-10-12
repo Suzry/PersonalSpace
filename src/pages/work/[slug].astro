@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import { site, ui, type Locale } from '../../data/site';
+import { projects, projectUrl, copyOf, type Project } from '../../data/projects';
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+interface Props { project: Project; }
+const { project } = Astro.props;
+const locale: Locale = 'en';
+const c = copyOf(project, locale);
+const t = ui[locale];
+const nextProject = projects[(projects.findIndex(item => item.slug === project.slug)+1)%projects.length];
+---
+<BaseLayout title={`${c.name} — Case Study | ${site.name}`} description={c.summary}>
+  <Header/>
+  <main id="main" class="case-page"><div class="container">
+    <a class="back-link" href="/#work">← {t.back}</a>
+    <div class="case-hero"><div class="eyebrow">{project.number} / CASE STUDY · {project.category}</div><h1>{c.name}<span class="accent-dot">.</span></h1><p>{c.punchline}</p><div class="case-links"><a class="button-dark" href={project.github} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></div></div>
+    <div class="case-visual-wrap"><ProjectVisual project={project} locale={locale} priority /></div>
+    {project.media.length > 1 && <div class="case-gallery">{project.media.slice(1).map((_, index) => <ProjectVisual project={project} locale={locale} mediaIndex={index + 1} />)}</div>}
+    <div class="case-info"><div><span class="case-label">{t.overview}</span><p>{c.summary}</p></div><div><span class="case-label">{t.role}</span><p>{c.role}</p></div><div><span class="case-label">{t.status}</span><p>{c.status}</p></div><div><span class="case-label">{t.stack}</span><div class="case-tags" dir="ltr">{project.technologies.map(tag=><span><bdi>{tag}</bdi></span>)}</div></div></div>
+    <div class="case-body"><section><span class="section-index">01 — CONTEXT</span><h2>{t.problem}</h2><p>{c.problem}</p></section><section><span class="section-index">02 — APPROACH</span><h2>{t.solution}</h2><p>{c.solution}</p><ArchitectureDiagram project={project} locale={locale} /></section><section><span class="section-index">03 — IMPLEMENTATION</span><h2>{t.decisions}</h2><ol class="decision-list">{c.decisions.map(d=><li>{d}</li>)}</ol></section><section class="case-boundaries"><span class="section-index">04 — REALITY CHECK</span><h2>{t.boundaries}</h2><p>{c.boundaries}</p></section></div>
+    <a href={projectUrl(nextProject.slug, locale)} class="next-case"><span>{t.next}</span><strong>{nextProject.en.name} <i aria-hidden="true">↗</i></strong></a>
+  </div></main>
+  <Footer locale={locale}/>
+</BaseLayout>

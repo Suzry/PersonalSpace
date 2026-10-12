@@ -1,0 +1,21 @@
+---
+import type { Locale } from '../data/site';
+import { ui } from '../data/site';
+import { copyOf, projectUrl, type Project } from '../data/projects';
+import ProjectVisual from './ProjectVisual.astro';
+interface Props { project: Project; locale: Locale; featured?: boolean; }
+const { project, locale, featured = false } = Astro.props;
+const t = ui[locale];
+const c = copyOf(project, locale);
+---
+<article class:list={['work-card', featured && 'work-card-featured']}>
+  <a href={projectUrl(project.slug, locale)} class="work-art-link" aria-label={`${t.viewCase}: ${c.name}`}><ProjectVisual project={project} locale={locale} priority={featured} eager /></a>
+  <div class="work-card-content">
+    <div class="work-number">{project.number} <span>—</span> {project.category}</div>
+    <div class="work-header"><h3><a href={projectUrl(project.slug, locale)}>{c.name}</a></h3><span>{project.year}</span></div>
+    <p class="work-punchline">{c.punchline}</p>
+    <p class="work-summary">{c.summary}</p>
+    <div class="work-technologies" dir="ltr">{project.technologies.slice(0, 4).map(tag => <span><bdi>{tag}</bdi></span>)}</div>
+    <a class="text-link" href={projectUrl(project.slug, locale)}>{t.viewCase} <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

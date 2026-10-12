@@ -16,6 +16,7 @@ const { label } = Astro.props;
   if (toggle) {
     const update = (dark: boolean) => {
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0D1512' : '#F0F2EA');
       toggle.setAttribute('aria-pressed', String(dark));
     };
     update(document.documentElement.dataset.theme === 'dark');
@@ -23,11 +24,11 @@ const { label } = Astro.props;
     toggle.addEventListener('click', () => {
       const dark = document.documentElement.dataset.theme !== 'dark';
       update(dark);
-      try { localStorage.setItem('personalspace-theme', dark ? 'dark' : 'light'); } catch {}
+      try { localStorage.setItem('personalspace-signature-theme', dark ? 'dark' : 'light'); } catch {}
     });
     window.addEventListener('storage', (event) => {
-      if (event.key === 'personalspace-theme' || event.key === null) {
-        update(event.newValue === 'dark');
+      if (event.key === 'personalspace-signature-theme' || event.key === null) {
+        update(event.newValue !== 'light');
       }
     });
   }

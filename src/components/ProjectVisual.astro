@@ -1,0 +1,35 @@
+---
+import type { Project } from '../data/projects';
+import type { Locale } from '../data/site';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  mediaIndex?: number;
+  priority?: boolean;
+  eager?: boolean;
+}
+
+const { project, locale, mediaIndex = 0, priority = false, eager = false } = Astro.props;
+const media = project.media[mediaIndex];
+---
+
+{media ? (
+  <figure class:list={['project-visual', `visual-${project.visual}`, media.demo && 'has-demo-data']}>
+    <img
+      src={media.src}
+      alt={media.alt[locale]}
+      width={media.width}
+      height={media.height}
+      loading={priority || eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+    {media.demo && <span class="demo-badge">{locale === 'ar' ? 'بيانات تجريبية' : 'DEMO DATA'}</span>}
+    <figcaption>{media.caption[locale]}</figcaption>
+  </figure>
+) : (
+  <figure class={`project-visual visual-${project.visual} preview-pending`}>
+    <p>{locale === 'ar' ? 'المعاينة قيد الإعداد' : 'Preview pending'}</p>
+  </figure>
+)}

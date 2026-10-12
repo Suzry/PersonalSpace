@@ -1,0 +1,32 @@
+---
+import { site, ui } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+const t = ui.en;
+const here = '/';
+---
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="site-mark" href={here} aria-label={`${site.name} — ${t.navHome}`}>
+      <span class="monogram" dir="ltr" aria-hidden="true">M<span class="monogram-slash">/</span>F</span>
+      <span class="mark-name">MOHAMMED FAHAD</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href={`${here}#work`}>{t.navWork}</a>
+      <a href={`${here}#about`}>{t.navAbout}</a>
+      <a href={`${here}#experience`}>{t.navExperience}</a>
+      <a href={`${here}#contact`}>{t.navContact}</a>
+    </nav>
+    <div class="header-controls">
+      <ThemeToggle label={t.theme} />
+      <a class="header-github" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.25.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.99 2.1 3.22 1.5.1-.73.4-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.53 0-1.23.43-2.23 1.15-3.02-.11-.28-.5-1.43.11-2.97 0 0 .95-.31 3.08 1.15a10.8 10.8 0 0 1 5.62 0c2.14-1.46 3.07-1.15 3.07-1.15.62 1.54.23 2.69.12 2.97.72.79 1.15 1.79 1.15 3.02 0 4.3-2.6 5.24-5.08 5.52.4.34.77 1 .77 2.05v3.04c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+      </a>
+      <details class="mobile-menu">
+        <summary aria-label="Open menu"><span></span><span></span></summary>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href={`${here}#work`}>{t.navWork}</a><a href={`${here}#about`}>{t.navAbout}</a><a href={`${here}#experience`}>{t.navExperience}</a><a href={`${here}#activity`}>{t.navActivity}</a><a href={`${here}#contact`}>{t.navContact}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

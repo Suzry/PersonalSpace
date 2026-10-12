@@ -7,14 +7,13 @@ export const portfolio: Portfolio = {
   locale: 'en',
   name: 'Suzry',
   githubUsername: 'Suzry',
-  focus: 'Web applications, data tools, and interactive experiences.',
+  focus: 'Software Engineer | Full-Stack Development',
   introduction: [
     'I build projects that turn practical problems into software, from hotel operations to tools for exploring personal data.',
     'My work includes Roomify, a hotel management platform; Exampulse, a command-line tool for exploring sleep and recovery around exams; and Huroof, an Arabic letter-board game.',
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/Suzry' },
-    { label: 'Email', href: 'mailto:mohmmadfahad1919@gmail.com' },
   ],
   experience: [],
   education: [],
@@ -25,7 +24,7 @@ export const portfolio: Portfolio = {
         'A hotel management platform that brings reservations, guest services, billing, and staff operations together. It pairs a React interface with a Spring Boot backend and a Python service for forecasting and pricing analysis, with Arabic and English support.',
       technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Python', 'FastAPI'],
       links: [
-        { label: 'View source', href: 'https://github.com/Suzry/roomify-hotel-management' },
+        { label: 'View source', href: 'https://github.com/yqwz1/roomify-hotel-management' },
       ],
     },
     {
@@ -49,9 +48,8 @@ export const portfolio: Portfolio = {
   ],
   writing: [],
   contact: {
-    text: 'Get in touch by email, or explore more of my work on GitHub.',
+    text: 'Explore more of my work on GitHub.',
     links: [
-      { label: 'mohmmadfahad1919@gmail.com', href: 'mailto:mohmmadfahad1919@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/Suzry' },
     ],
   },

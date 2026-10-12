@@ -10,10 +10,10 @@ const profileUrl = `https://github.com/${encodeURIComponent(username)}?tab=overv
 // GitHub usernames are case-insensitive; use one canonical provider cache key.
 const account = encodeURIComponent(username.toLowerCase());
 const chartUrl = `https://gh-heat.anishroy.com/api/${account}/svg?theme=green&cellSize=10&cellGap=3&padding=14&fontSize=12&radius=2&borderWidth=0&showLegend=false`;
-const lightChartUrl = `${chartUrl}&darkMode=false&colors=eff2f5,aceebb,4ac26b,2da44e,116329&bg=%23ffffff`;
-const darkChartUrl = `${chartUrl}&darkMode=true&colors=161b22,0e4429,006d32,26a641,39d353&bg=%230d1117`;
+const lightChartUrl = `${chartUrl}&darkMode=false&colors=d4dfce,405f49,65866d,96b396,dca27d&bg=%23fafbf6`;
+const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b396,dca27d&bg=%2315221b`;
 ---
-<figure class="github-activity" data-github-activity data-account={account} data-locale={locale} data-total-label={labels.contributionsYear}>
+<figure class="github-activity">
   <figcaption class="github-activity-header">
     <span class="github-total" aria-live="polite">{labels.contributionsYearFallback}</span>
     <a class="github-profile-link" href={profileUrl}>{labels.githubProfile}<span aria-hidden="true"> ↗</span></a>
@@ -55,25 +55,3 @@ const darkChartUrl = `${chartUrl}&darkMode=true&colors=161b22,0e4429,006d32,26a6
     </div>
   </div>
 </figure>
-
-<script>
-  // Use only the headline total from this response; the calendar remains a hosted image.
-  for (const activity of document.querySelectorAll<HTMLElement>('[data-github-activity]')) {
-    const { account, locale, totalLabel } = activity.dataset;
-    const totalElement = activity.querySelector('.github-total');
-    if (!account || !totalElement || !totalLabel) continue;
-    fetch(`https://github-contributions-api.jogruber.de/v4/${account}?y=last`, {
-      signal: AbortSignal.timeout(8000),
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Contribution total unavailable');
-        const data = await response.json();
-        const total = data?.total?.lastYear;
-        if (!Number.isSafeInteger(total) || total < 0) return;
-        totalElement.textContent = totalLabel.replace('{count}', new Intl.NumberFormat(locale).format(total));
-      })
-      .catch(() => { /* Keep the descriptive heading when the service is unavailable. */ });
-  }
-</script>

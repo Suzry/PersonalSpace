@@ -1,4 +1,22 @@
-# Personal Portfolio — Warm Editorial
+# PersonalSpace — MF / Connected Systems
+
+## Current direction
+
+Language update (2026-10-12): the published portfolio is English-only. Arabic page routes, language-switch controls, alternate-language SEO links, and Arabic font requests were removed. Earlier bilingual notes below describe historical implementation. Real screenshots of Arabic-language projects remain unchanged.
+
+The current implementation follows `CODEX_APPLY_DESIGN.md`: dark by default, an M/F mark, a connected-layers hero, and Roomify first. Existing bilingual content, real screenshots, case studies, architecture diagrams, accessibility behavior, and SEO are retained.
+
+- Graphite/forest canvas `#0D1512`, cards `#15221B`, technical panel `#1A3025`, layers `#213B2D`.
+- Primary text `#F0F2EA`, muted text `#A9B7AD`, dividers `#33463C`, copper accents `#DCA27D`.
+- IBM Plex Sans for English, IBM Plex Sans Arabic for Arabic, IBM Plex Mono for technical labels. Fonts load from Google Fonts with `display=swap`; the Arabic family is requested only on Arabic routes. System fallbacks remain available.
+- Arabic headings use natural letter spacing and generous line height. Layout and connected flows follow each locale's reading direction.
+- `signature.css` defines the current shared palette and presentation. Diagram styles consume the same tokens.
+- Dark is the default regardless of OS settings or old theme preferences. An explicit light/dark choice persists under `personalspace-signature-theme`.
+- Real screenshots keep their original colors; no recoloring, illustrative substitutions, gradients, or glass effects are applied.
+
+The prior specification below is retained as historical context and is superseded by this current direction where they differ.
+
+# Previous direction — Warm Editorial
 
 ## Purpose
 Build a restrained, professional personal portfolio that feels like a carefully typeset personal website. Visitors should quickly understand the person's work, experience, and interests, and find relevant links.

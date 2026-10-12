@@ -1,20 +1,18 @@
-# Portfolio content sources
+# Content audit
 
-Updated on 2026-09-16. Content is a draft based on the user's connected GitHub account and public repositories. The introduction and focus line summarize the projects; they are not claims about a job title or employment.
+The published site content is intentionally limited to claims supported by the local project repositories and the approved integration brief.
 
-| Content | Source |
-| --- | --- |
-| Display name `Suzry` and GitHub link | [GitHub profile](https://github.com/Suzry), confirmed by the connected account and this repository's Git author |
-| Contact email | Email returned by the connected GitHub profile |
-| Roomify description and technologies | [Project README](https://github.com/Suzry/roomify-hotel-management/blob/main/README.md) |
-| Exampulse description and technologies | [Project README](https://github.com/Suzry/exampulse/blob/main/README.md) |
-| Huroof description | [Game implementation](https://github.com/Suzry/huroof/blob/main/huroof/src/App.tsx) |
-| Huroof technologies | [Package manifest](https://github.com/Suzry/huroof/blob/main/huroof/package.json) |
-| Contribution graph | Externally hosted [GitHub Heat](https://gh-heat.anishroy.com/) images for Suzry, with separate light/dark variants loaded by the browser; no local contribution dataset |
-| Contribution total | Live last-year total from the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api); omitted when unavailable |
+| Portfolio item | Local evidence reviewed | Public repository |
+| --- | --- | --- |
+| Roomify | React frontend, Spring Boot API, PostgreSQL/Flyway data layer, FastAPI analytics service, bilingual flows, reservations, invoices, inventory, and demo-labelled finance fallbacks | <https://github.com/yqwz1/roomify-hotel-management> |
+| Ahyiha / أحييها | Arabic-first React/NestJS/Prisma/PostgreSQL project, protected admin sessions, origin/CSRF defenses, revision-aware event editing, and audit snapshots | <https://github.com/yqwz1/ahyeha> |
+| Exampulse | Python CLI, WHOOP OAuth/API and export ingestion, SQLite/SQLModel storage, time-aware baseline analysis, demo seeding, and pytest coverage | <https://github.com/Suzry/exampulse> |
 
-The projects belong to the connected account and are public, non-fork repositories. Their descriptions summarize documented functionality without claiming sole authorship, production adoption, measured outcomes, or a specific contribution history. No live demo URLs were supplied, so the project links point to source code.
+## Publication boundaries
 
-Still to add when supplied: preferred full name, professional title, location, employment, education, dates, resume, and writing. The GitHub display name is used as-is; a legal name or location has not been inferred from an email address, filesystem path, or time zone.
-
-`draft: true` remains enabled until the portfolio is ready for publication. Edit the actual content in `src/data/portfolio.ts`.
+- Roomify is a team graduation project with Mohammed's end-to-end implementation contribution. The portfolio does not claim a verified production deployment or certified ZATCA Phase 2 compliance. Finance visuals and fallback values are identified as demo-oriented.
+- Ahyiha remains under development. Medical/content review, operational approvals, and deployment are outstanding. Donor registration, QR attendance, certificates, Wallet cards, and WhatsApp workflows are not presented as shipped.
+- Exampulse is a local exploratory tool, not a hosted application or a medically validated predictor of exam performance. Portfolio visuals use demonstration values only.
+- Ahyiha's individual module ownership remains deliberately general until it is confirmed.
+- The published images are sanitized captures: Roomify's public homepage with its embedded demo dashboard, Ahyiha's public homepage, and the supplied Exampulse demo terminal capture.
+- A production domain, approved LinkedIn URL, and public professional email have not been supplied.

@@ -1,0 +1,13 @@
+---
+import { site, ui, type Locale, pathFor } from '../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-name" href={pathFor(locale)}><bdi class="footer-monogram" aria-hidden="true">M<span class="accent-dot">/</span>F</bdi> <span>{site.name}</span></a>
+    <span class="footer-credit">© {new Date().getFullYear()} — {t.footer}</span>
+    <div class="footer-links"><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>{site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}<a href="#top">↑ {locale === 'ar' ? 'الأعلى' : 'Top'}</a></div>
+  </div>
+</footer>

@@ -1,0 +1,239 @@
+---
+import type { Project } from '../data/projects';
+import type { Locale } from '../data/site';
+
+type Props = {
+  project: Project;
+  locale: Locale;
+};
+
+const { project, locale } = Astro.props;
+const { main, branch } = project.architecture;
+const branchSourceIndex = main.findIndex((node) => node.id === branch.from);
+const branchColumn = Math.max(branchSourceIndex, 0) * 2 + 1;
+const diagramTitleId = `${project.slug}-architecture-title`;
+const title = locale === 'ar' ? 'المعمارية التقنية' : 'Architecture';
+const summary = locale === 'ar' ? 'تدفق مبسط للنظام' : 'Simplified system flow';
+const branchSource = main[Math.max(branchSourceIndex, 0)];
+const branchNote = locale === 'ar'
+  ? `متصل من ${branchSource.label.ar}`
+  : `Connected from ${branchSource.label.en}`;
+const horizontalArrow = locale === 'ar' ? '←' : '→';
+---
+
+<figure class="architecture-diagram" dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={diagramTitleId}>
+  <div class="architecture-heading">
+    <span class="case-label" id={diagramTitleId}>{title}</span>
+    <span class="architecture-summary">{summary}</span>
+  </div>
+
+  <div class="architecture-flow">
+    {main.map((node, index) => (
+      <>
+        <article class="architecture-node" style={`--node-column: ${index * 2 + 1}`}>
+          <span class="architecture-node-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3><bdi>{node.label[locale]}</bdi></h3>
+          <p><bdi>{node.detail[locale]}</bdi></p>
+        </article>
+        {node.id === branch.from && (
+          <div class="architecture-branch" style={`--branch-column: ${branchColumn}`}>
+            <span class="architecture-branch-line" aria-hidden="true">↓</span>
+            <span class="architecture-branch-note">{branchNote}</span>
+            <article class="architecture-node architecture-node-branch">
+              <span class="architecture-node-index" aria-hidden="true">↳</span>
+              <h3><bdi>{branch.label[locale]}</bdi></h3>
+              <p><bdi>{branch.detail[locale]}</bdi></p>
+            </article>
+          </div>
+        )}
+        {index < main.length - 1 && (
+          <span class="architecture-connector" style={`--connector-column: ${index * 2 + 2}`} aria-hidden="true">
+            <span class="architecture-arrow-desktop">{horizontalArrow}</span>
+            <span class="architecture-arrow-mobile">↓</span>
+          </span>
+        )}
+      </>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .architecture-diagram {
+    margin: 38px 0 0;
+    padding: clamp(23px, 4vw, 34px);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .architecture-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .architecture-heading .case-label {
+    margin: 0;
+  }
+
+  .architecture-summary,
+  .architecture-branch-note {
+    color: var(--muted);
+    font: 500 10px/1.5 var(--mono);
+    letter-spacing: .04em;
+  }
+
+  .architecture-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: stretch;
+    margin-top: 26px;
+  }
+
+  .architecture-node {
+    grid-column: var(--node-column);
+    grid-row: 1;
+    min-width: 0;
+    padding: 17px 16px 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .architecture-node-index {
+    display: block;
+    color: var(--rust);
+    font: 600 9px/1 var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .architecture-node h3 {
+    margin-top: 12px;
+    font: 500 13px/1.6 var(--mono);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .architecture-node p {
+    margin-top: 8px;
+    color: var(--muted);
+    font: 400 11px/1.7 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .architecture-connector {
+    grid-column: var(--connector-column);
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    color: var(--rust);
+    font: 400 17px/1 var(--mono);
+  }
+
+  .architecture-arrow-mobile {
+    display: none;
+  }
+
+  .architecture-branch {
+    grid-column: var(--branch-column);
+    grid-row: 2;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .architecture-branch-line {
+    display: grid;
+    width: 1px;
+    height: 38px;
+    place-items: end center;
+    color: var(--rust);
+    background: var(--rust);
+    font: 400 16px/1 var(--mono);
+  }
+
+  .architecture-branch-note {
+    margin: 9px 0 8px;
+    text-align: center;
+  }
+
+  .architecture-node-branch {
+    width: 100%;
+    border-color: color-mix(in srgb, var(--rust) 48%, var(--line));
+  }
+
+  :global(html[lang='ar']) .architecture-node h3,
+  :global(html[lang='ar']) .architecture-node p,
+  :global(html[lang='ar']) .architecture-summary,
+  :global(html[lang='ar']) .architecture-branch-note {
+    font-family: 'IBM Plex Sans Arabic', var(--sans);
+    letter-spacing: 0;
+    line-height: 1.8;
+  }
+
+  :global([data-theme='dark']) .architecture-diagram {
+    background: var(--paper);
+  }
+
+  :global([data-theme='dark']) .architecture-node {
+    border-color: var(--line);
+    background: var(--panel);
+  }
+
+  :global([data-theme='dark']) .architecture-node-branch {
+    border-color: color-mix(in srgb, var(--rust) 58%, var(--line));
+  }
+
+  @media (max-width: 760px) {
+    .architecture-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .architecture-flow {
+      display: flex;
+      flex-direction: column;
+      margin-top: 22px;
+    }
+
+    .architecture-node {
+      width: 100%;
+      padding: 16px;
+    }
+
+    .architecture-connector {
+      height: 28px;
+    }
+
+    .architecture-arrow-desktop {
+      display: none;
+    }
+
+    .architecture-arrow-mobile {
+      display: inline;
+    }
+
+    .architecture-branch {
+      width: calc(100% - 24px);
+      margin-inline-start: auto;
+    }
+
+    .architecture-branch + .architecture-connector {
+      margin-top: 6px;
+    }
+
+    .architecture-branch-line {
+      height: 30px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .architecture-diagram {
+      padding: 20px;
+    }
+  }
+</style>
