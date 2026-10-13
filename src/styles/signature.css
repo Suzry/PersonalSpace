@@ -110,6 +110,8 @@ pre { max-width: 100%; overflow-x: auto; padding: 24px; background: var(--paper)
 .github-calendar-footer { font-size: 12px; }
 .github-calendar-scroll { scrollbar-color: var(--muted) var(--paper); }
 .github-total { font-size: 17px; }
+.github-count { color: var(--rust); font-weight: 600; font-variant-numeric: tabular-nums; }
+.github-future { color: var(--rust); }
 .contact-section, .site-footer, [data-theme='dark'] .contact-section, [data-theme='dark'] .site-footer { background: var(--bg); color: var(--ink); border-color: var(--line); }
 .contact-section { border-top: 1px solid var(--line); padding-block: 95px; }
 .contact-section .eyebrow { color: var(--rust); }

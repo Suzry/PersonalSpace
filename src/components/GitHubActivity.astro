@@ -14,7 +14,7 @@ const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b3
 ---
 <figure class="github-activity" data-github-activity data-account={account} data-locale={locale} data-total-label={labels.contributionsYear}>
   <figcaption class="github-activity-header">
-    <span class="github-total" aria-live="polite">{labels.contributionsYearFallback}</span>
+    <span class="github-total" aria-live="polite"><span class="github-year">{labels.contributionsYearFallback}</span><span class="github-future">{labels.contributionsFuture}</span></span>
     <a class="github-profile-link" href={profileUrl}>{labels.githubProfile}<span aria-hidden="true"> ↗</span></a>
   </figcaption>
   <div class="github-calendar-frame">
@@ -49,7 +49,7 @@ const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b3
   // Fetch the current total independently of the hosted calendar image.
   for (const activity of document.querySelectorAll<HTMLElement>('[data-github-activity]')) {
     const { account, locale, totalLabel } = activity.dataset;
-    const totalElement = activity.querySelector('.github-total');
+    const totalElement = activity.querySelector('.github-year');
     if (!account || !totalElement || !totalLabel) continue;
 
     fetch(`https://github-contributions-api.jogruber.de/v4/${account}?y=last`, {
@@ -62,7 +62,11 @@ const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b3
         const data = await response.json();
         const total = data?.total?.lastYear;
         if (!Number.isSafeInteger(total) || total < 0) return;
-        totalElement.textContent = totalLabel.replace('{count}', new Intl.NumberFormat(locale).format(total));
+        const [beforeCount, afterCount = ''] = totalLabel.split('{count}');
+        const countElement = document.createElement('span');
+        countElement.className = 'github-count';
+        countElement.textContent = new Intl.NumberFormat(locale).format(total);
+        totalElement.replaceChildren(beforeCount, countElement, afterCount);
       })
       .catch(() => {
         // Keep the descriptive heading and profile link if the service is unavailable.
