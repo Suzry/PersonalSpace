@@ -25,8 +25,10 @@ const t = ui[locale];
     <section class="about-section" id="about" aria-labelledby="about-title"><div class="container about-grid"><div><span class="eyebrow">{t.aboutEyebrow}</span><h2 id="about-title">{t.aboutTitle}</h2><div class="about-symbol" dir="ltr" aria-hidden="true">M<span>/</span>F</div></div><div class="about-right"><p class="about-lead">{t.aboutBody}</p><p>{t.aboutSub}</p><ResumeLinks locale={locale} /></div></div></section>
     <SkillsAndTools locale={locale} />
     <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="container experience-grid"><div><span class="eyebrow">{t.experienceEyebrow}</span><h2 id="experience-title">{t.experienceTitle}</h2></div><div class="experience-list">{experience.map(item => <ExperienceEntry item={item} locale={locale} />)}</div></div></section>
-    <section class="activity-section" id="activity" aria-labelledby="activity-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">{t.activityEyebrow}</span><h2 id="activity-title">{t.activityTitle}</h2></div><p>{t.activityBody}</p></div><GitHubActivity username="Suzry" locale={locale} /></div></section>
-    <Contact locale={locale} />
+    <section class="closing-section" aria-label="GitHub activity and contact">
+      <section class="activity-section" id="activity" aria-labelledby="activity-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">{t.activityEyebrow}</span><h2 id="activity-title">{t.activityTitle}</h2></div><p>{t.activityBody}</p></div><GitHubActivity username="Suzry" locale={locale} /></div></section>
+      <Contact locale={locale} />
+    </section>
   </main>
   <Footer locale={locale}/>
 </BaseLayout>
