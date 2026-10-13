@@ -43,7 +43,7 @@ The site is dark-only. IBM Plex Sans and Mono load through Google Fonts with `di
 1. Keep Roomify analytics labelled as demo/synthetic and generate Exampulse visuals only from `demo-seed` data.
 2. Confirm individual module ownership wording for Ahyiha before making it more specific.
 3. Keep the approved LinkedIn URL in `src/data/site.ts`; add a professional email only when supplied by the owner.
-4. Set the `SITE_URL` environment variable to the confirmed production URL. Astro uses it for canonical and absolute Open Graph URLs. It is optional for local development.
+4. The production URL defaults to `https://mohammed-personalspace.pages.dev`. Set `SITE_URL` when using a custom domain. Astro uses it for canonical and absolute Open Graph URLs even when no environment variable is supplied.
 5. Run `npm run build`, inspect the homepage, case studies, and CV at mobile and desktop widths, and test keyboard navigation.
 
 ## Cloudflare Pages
@@ -69,3 +69,18 @@ download, Memoji images, and the missing-page response on the actual HTTPS URL.
 If a custom domain is added later, update production `SITE_URL` and rebuild.
 
 References: [Astro on Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/), [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), and [Node version configuration](https://developers.cloudflare.com/pages/configuration/build-image/).
+
+## Social previews
+
+Open Graph and Twitter Card metadata are rendered into each page's static HTML
+head; crawlers do not need JavaScript. `public/og-cover.png` is the existing
+1200×630 PNG preview (44 KB), served at an absolute HTTPS URL. `public/robots.txt`
+explicitly allows crawling. `npm run build` checks the generated HTML, canonical
+URLs, image dimensions, and crawl policy after Astro finishes.
+
+If LinkedIn does not show a preview, use [Post Inspector](https://www.linkedin.com/post-inspector/)
+while signed in, enter the exact production URL, and inspect it to request a new
+fetch. Check its actual response status and image result before attributing the
+failure to metadata or Cloudflare. A local request with a LinkedIn user agent
+checks the server response but cannot reproduce LinkedIn's source IP or cache.
+Refreshes affect new posts; existing post previews do not update automatically.

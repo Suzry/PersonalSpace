@@ -9,6 +9,7 @@ interface Props {
 const { title = site.title, description = site.description } = Astro.props;
 const currentUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const ogImage = Astro.site ? new URL('/og-cover.png', Astro.site).toString() : '/og-cover.png';
+const imageAlt = `${site.name} — Building software, end to end.`;
 const fontUrl = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
 ---
 <!doctype html>
@@ -21,18 +22,21 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} — PersonalSpace`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} — Building software, end to end.`} />
+    <meta property="og:image:alt" content={imageAlt} />
     {currentUrl && <meta property="og:url" content={currentUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     {currentUrl && <link rel="canonical" href={currentUrl} />}
     <link rel="icon" type="image/png" sizes="480x480" href="/images/memoji/restored/coding-laptop.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=coding-laptop" />
