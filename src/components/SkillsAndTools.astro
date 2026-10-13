@@ -1,0 +1,55 @@
+---
+import { skills } from '../data/skills';
+import type { Locale } from '../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+---
+<section class="skills-section" id="skills" aria-labelledby="skills-title">
+  <div class="container skills-grid">
+    <div class="skills-heading">
+      <span class="eyebrow">{locale === 'ar' ? 'الأدوات' : 'TOOLKIT'}</span>
+      <h2 id="skills-title">{locale === 'ar' ? 'المهارات والأدوات.' : 'Skills and tools.'}</h2>
+    </div>
+    <dl class="skills-list">
+      {skills.map(group => (
+        <div class="skills-row">
+          <dt>{group.category[locale]}</dt>
+          <dd>
+            <ul role="list">
+              {group.tools.map(tool => <li><bdi>{tool}</bdi></li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .skills-section { background: var(--bg); border-top: 1px solid var(--line); padding-block: 78px; scroll-margin-top: 24px; }
+  .skills-grid { display: grid; grid-template-columns: minmax(200px, .65fr) minmax(0, 1.85fr); gap: clamp(32px, 5vw, 72px); }
+  .skills-heading .eyebrow { color: var(--rust); }
+  .skills-heading h2 { font: 500 clamp(30px, 3vw, 40px)/1.2 var(--sans); letter-spacing: -.035em; margin-top: 18px; }
+  .skills-list { margin: 0; min-width: 0; }
+  .skills-row { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(0, 2fr); gap: 24px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+  .skills-row:first-child { padding-top: 0; }
+  .skills-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  dt { font-size: 15px; font-weight: 500; line-height: 1.85; }
+  dd { margin: 0; min-width: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 3px 0; padding: 0; margin: 0; list-style: none; color: var(--muted); }
+  li { display: inline; font-size: 15px; line-height: 1.85; max-width: 100%; }
+  li:not(:last-child)::after { content: '·'; display: inline-block; margin-inline: 10px; color: var(--rust); }
+  :global([lang='ar']) .skills-heading h2 { letter-spacing: 0; }
+  @media (max-width: 1000px) {
+    .skills-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    .skills-section { padding-block: 48px; }
+    .skills-grid { gap: 26px; }
+    .skills-heading h2 { font-size: 32px; }
+    .skills-row { grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
+    dt { font-size: 16px; }
+    li { font-size: 14px; }
+    li:not(:last-child)::after { margin-inline: 8px; }
+  }
+</style>

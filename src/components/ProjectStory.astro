@@ -1,0 +1,32 @@
+---
+import type { ProjectCopy } from '../data/projects';
+interface Props { story: NonNullable<ProjectCopy['story']>; }
+const { story } = Astro.props;
+---
+<section class="project-story" aria-labelledby="project-story-title">
+  <div class="story-copy">
+    <span class="section-index">BEFORE THE CODE / THE PERSONAL REASON</span>
+    <h2 id="project-story-title">{story.title}</h2>
+    {story.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+  </div>
+  <aside class="story-rating" aria-label="My chess ratings">
+    <span class="case-label">AWAY FROM THE KEYBOARD</span>
+    <span class="rating-symbol" aria-hidden="true">♞</span>
+    <dl>{story.ratings.map(rating => <div><dt>{rating.label}</dt><dd>{rating.value}</dd></div>)}</dl>
+    <p>{story.ratingNote}</p>
+  </aside>
+</section>
+<style>
+  .project-story { display:grid; grid-template-columns:minmax(0, 1fr) minmax(230px, .48fr); gap:clamp(28px,6vw,78px); border-top:1px solid var(--line); padding:46px 0 64px; }
+  h2 { margin:16px 0 26px; font:500 clamp(28px,3.6vw,43px)/1.25 var(--display); letter-spacing:-.035em; max-width:650px; }
+  .story-copy p { font-size:16px; line-height:1.9; color:var(--muted); margin:0 0 18px; }
+  .story-copy p:last-child { margin-bottom:0; }
+  .story-rating { align-self:start; background:var(--paper); border:1px solid var(--line); padding:26px; }
+  .story-rating .case-label { font-size:9px; margin-bottom:20px; }
+  .rating-symbol { display:block; font:80px/1 Georgia,serif; color:var(--rust); margin:0 0 28px; }
+  dl { display:grid; grid-template-columns:1fr 1fr; margin:0; gap:20px; }
+  dt { font:500 11px/1.5 var(--mono); color:var(--muted); }
+  dd { font:500 clamp(30px,3vw,42px)/1.4 var(--display); letter-spacing:-.04em; margin:5px 0 0; }
+  .story-rating p { border-top:1px solid var(--line); margin:22px 0 0; padding-top:16px; font:400 10px/1.8 var(--mono); color:var(--muted); }
+  @media(max-width:760px) { .project-story { grid-template-columns:1fr; padding:30px 0 38px; gap:28px; } .story-copy p { font-size:15px; } .story-rating { padding:22px; } .rating-symbol { float:right; margin:0; font-size:70px; } dl { max-width:230px; } }
+</style>

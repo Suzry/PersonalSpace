@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const resumeUrl = '/documents/Mohammed-Al-Subhi-CV.pdf?v=073f3d9b2a54';
+---
+<BaseLayout title="Curriculum vitae — Mohammed Al Subhi" description="View Mohammed Al Subhi's complete curriculum vitae, including experience, projects, skills and education.">
+  <header class="cv-toolbar">
+    <div class="container cv-toolbar-inner">
+      <a class="cv-back" href="/#about"><span aria-hidden="true">←</span> Back to portfolio</a>
+      <a class="cv-download" href={resumeUrl} download="Mohammed-Al-Subhi-CV.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="container cv-view-controls" data-cv-controls hidden aria-label="CV zoom controls">
+      <button type="button" data-cv-zoom="out" aria-label="Zoom out" disabled>−</button>
+      <output data-cv-scale aria-live="polite" aria-label="Zoom level">100%</output>
+      <button type="button" data-cv-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="cv-fit" data-cv-zoom="fit">Fit to screen</button>
+    </div>
+  </header>
+  <main id="main" class="container cv-main">
+    <div class="cv-intro">
+      <div><span class="eyebrow">CURRICULUM VITAE</span><h1>Mohammed Al Subhi</h1></div>
+      <span class="cv-meta">PDF · 2 pages</span>
+    </div>
+    <p class="cv-reading-hint" data-cv-hint hidden>Zoom in, then scroll within a page to read.</p>
+    <div class="cv-pages" data-cv-viewer aria-label="Complete curriculum vitae">
+      <figure>
+        <figcaption>01 / Experience</figcaption>
+        <div class="cv-sheet-scroll" tabindex="0" role="region" aria-label="CV page 1: scroll to read when zoomed">
+          <img src="/documents/cv-preview/page-1.webp?v=073f3d9b2a54" width="1855" height="2400" alt="CV page 1: professional summary and experience at TechWin, KSAU-HS College of Medicine and Health Co." fetchpriority="high" />
+        </div>
+      </figure>
+      <figure>
+        <figcaption>02 / Projects, skills & education</figcaption>
+        <div class="cv-sheet-scroll" tabindex="0" role="region" aria-label="CV page 2: scroll to read when zoomed">
+          <img src="/documents/cv-preview/page-2.webp?v=073f3d9b2a54" width="1855" height="2400" alt="CV page 2: Roomify, Chess Data API, Exampulse, technical skills, education and languages." loading="lazy" />
+        </div>
+      </figure>
+    </div>
+    <p class="cv-help"><a href={resumeUrl} target="_blank" rel="noopener noreferrer">Open the original PDF <span aria-hidden="true">↗</span></a> for selectable text and printing.</p>
+  </main>
+</BaseLayout>
+
+<style>
+  .cv-toolbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .cv-toolbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; }
+  .cv-back, .cv-download { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-size: 13px; font-weight: 500; }
+  .cv-back:hover { color: var(--rust); }
+  .cv-download { padding: 10px 18px; background: var(--rust); color: var(--on-accent); }
+  .cv-download:hover { background: var(--ink); }
+  .cv-view-controls { display: flex; align-items: center; justify-content: center; gap: 8px; padding-bottom: 12px; }
+  .cv-view-controls[hidden], .cv-reading-hint[hidden] { display: none; }
+  .cv-view-controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .cv-view-controls button:hover:not(:disabled) { border-color: var(--rust); color: var(--rust); }
+  .cv-view-controls button:disabled { opacity: .4; cursor: default; }
+  .cv-view-controls .cv-fit { font-size: 12px; margin-left: 8px; }
+  .cv-view-controls output { width: 50px; text-align: center; color: var(--muted); font: 12px var(--mono); }
+  .cv-main { max-width: 1100px; padding-block: 48px 64px; }
+  .cv-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+  .cv-intro .eyebrow { color: var(--rust); }
+  h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 42px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
+  .cv-meta, figcaption { font: 11px/1.8 var(--mono); color: var(--muted); }
+  .cv-pages { display: grid; gap: 36px; }
+  .cv-reading-hint { color: var(--muted); font-size: 13px; line-height: 1.7; margin: -12px 0 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 12px; }
+  .cv-sheet-scroll { overflow: auto; overscroll-behavior: contain; background: #fff; }
+  [data-zoomed] .cv-sheet-scroll { max-height: calc(100svh - 180px); }
+  img { display: block; width: calc(100% * var(--cv-zoom, 1)); max-width: none; height: auto; background: #fff; }
+  .cv-help { margin-top: 28px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .cv-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .cv-help a:hover { color: var(--rust); }
+  @media (max-width: 600px) { .cv-toolbar-inner { min-height: 72px; gap: 12px; } .cv-download { gap: 10px; padding-inline: 12px; } .cv-main { padding-block: 34px 48px; } }
+</style>
+
+<script>
+  const viewer = document.querySelector<HTMLElement>('[data-cv-viewer]');
+  const controls = document.querySelector<HTMLElement>('[data-cv-controls]');
+  if (viewer && controls) {
+    const sheets = [...viewer.querySelectorAll<HTMLElement>('.cv-sheet-scroll')];
+    const output = controls.querySelector<HTMLOutputElement>('[data-cv-scale]');
+    const zoomOut = controls.querySelector<HTMLButtonElement>('[data-cv-zoom="out"]');
+    const zoomIn = controls.querySelector<HTMLButtonElement>('[data-cv-zoom="in"]');
+    let zoom = 1;
+    const setZoom = (next: number) => {
+      const visibleSheet = sheets.find((sheet) => {
+        const rect = sheet.getBoundingClientRect();
+        return rect.bottom > window.innerHeight / 2 && rect.top < window.innerHeight;
+      });
+      const previousTop = visibleSheet?.getBoundingClientRect().top;
+      const ratio = next / zoom;
+      const positions = sheets.map((sheet) => ({ left: sheet.scrollLeft, top: sheet.scrollTop }));
+      zoom = next;
+      viewer.style.setProperty('--cv-zoom', String(zoom));
+      viewer.toggleAttribute('data-zoomed', zoom > 1);
+      sheets.forEach((sheet, index) => {
+        sheet.scrollLeft = zoom === 1 ? 0 : positions[index].left * ratio;
+        sheet.scrollTop = zoom === 1 ? 0 : positions[index].top * ratio;
+      });
+      if (output) output.value = `${Math.round(zoom * 100)}%`;
+      if (zoomOut) zoomOut.disabled = zoom === 1;
+      if (zoomIn) zoomIn.disabled = zoom === 3;
+      if (visibleSheet && previousTop !== undefined) {
+        window.scrollBy({ top: visibleSheet.getBoundingClientRect().top - previousTop, behavior: 'instant' });
+      }
+    };
+    controls.querySelectorAll<HTMLButtonElement>('[data-cv-zoom]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.cvZoom;
+        setZoom(action === 'fit' ? 1 : Math.max(1, Math.min(3, zoom + (action === 'in' ? .25 : -.25))));
+      });
+    });
+    controls.hidden = false;
+    const hint = document.querySelector<HTMLElement>('[data-cv-hint]');
+    if (hint) hint.hidden = false;
+  }
+</script>

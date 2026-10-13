@@ -1,0 +1,77 @@
+---
+interface Props {
+  expression: 'waving' | 'call-me';
+  interactive?: boolean;
+  priority?: boolean;
+}
+const { expression, interactive = false, priority = false } = Astro.props;
+const asset = { file: `restored/${expression}.png`, size: 480 };
+---
+<personal-memoji class:list={['memoji', { 'memoji-interactive': interactive }]} data-interactive={interactive ? '' : undefined} aria-hidden="true">
+  <div class="memoji-motion">
+    <img src={`/images/memoji/${asset.file}`} width={asset.size} height={asset.size} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" draggable="false" />
+  </div>
+</personal-memoji>
+
+<script>
+  class PersonalMemoji extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      this.cleanup?.();
+      if (!this.hasAttribute('data-interactive')) return;
+      const motion = this.querySelector<HTMLElement>('.memoji-motion');
+      if (!motion) return;
+      const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+      let frame = 0;
+      let bounds: DOMRect | undefined;
+      let x = 0;
+      let y = 0;
+
+      const reset = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        bounds = undefined;
+        motion.style.removeProperty('transform');
+        this.removeAttribute('data-engaged');
+      };
+      const move = (event: PointerEvent) => {
+        if (!media.matches || event.pointerType === 'touch') return;
+        bounds ??= this.getBoundingClientRect();
+        x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+        y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+        this.setAttribute('data-engaged', '');
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          motion.style.transform = `perspective(900px) translate3d(${x * 5}px, ${y * 4 - 3}px, 0) rotateX(${-y * 3}deg) rotateY(${x * 3}deg) scale(1.02)`;
+          frame = 0;
+        });
+      };
+
+      this.addEventListener('pointermove', move, options);
+      this.addEventListener('pointerleave', reset, options);
+      this.addEventListener('pointercancel', reset, options);
+      media.addEventListener('change', reset, options);
+      window.addEventListener('resize', reset, options);
+      window.addEventListener('scroll', reset, { ...options, passive: true });
+      window.addEventListener('blur', reset, options);
+      document.addEventListener('visibilitychange', reset, options);
+      this.cleanup = () => { controller.abort(); reset(); };
+    }
+
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+
+  if (!customElements.get('personal-memoji')) customElements.define('personal-memoji', PersonalMemoji);
+</script>
+
+<style>
+  .memoji { display: block; inline-size: 100%; aspect-ratio: 1; }
+  .memoji-motion { inline-size: 100%; block-size: 100%; transition: transform 480ms cubic-bezier(.2,.65,.3,1); }
+  .memoji img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; user-select: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .memoji-motion { transform: none !important; transition: none; }
+  }
+</style>

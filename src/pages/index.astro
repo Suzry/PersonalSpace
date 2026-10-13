@@ -2,9 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
+import SkillsAndTools from '../components/SkillsAndTools.astro';
+import ResumeLinks from '../components/ResumeLinks.astro';
+import ExperienceEntry from '../components/ExperienceEntry.astro';
 import { experience, site, ui, type Locale } from '../data/site';
 import { projects } from '../data/projects';
 const locale: Locale = 'en';
@@ -16,12 +20,13 @@ const t = ui[locale];
     <Hero locale={locale} />
     <section class="work-section" id="work" aria-labelledby="work-title"><div class="container">
       <div class="section-heading"><div><span class="eyebrow">{t.workEyebrow}</span><h2 id="work-title">{t.workTitle}</h2></div><p>{t.workIntro}</p></div>
-      <div class="work-grid">{projects.map((project,i)=><ProjectCard project={project} locale={locale} featured={i===0}/>)}</div>
+      <div class="work-grid">{projects.map((project,i)=><ProjectCard project={project} locale={locale} featured={i===0 || i===projects.length-1}/>)}</div>
     </div></section>
-    <section class="about-section" id="about" aria-labelledby="about-title"><div class="container about-grid"><div><span class="eyebrow">{t.aboutEyebrow}</span><h2 id="about-title">{t.aboutTitle}</h2><div class="about-symbol" dir="ltr" aria-hidden="true">M<span>/</span>F</div></div><div class="about-right"><p class="about-lead">{t.aboutBody}</p><p>{t.aboutSub}</p><div class="toolbox"><span class="eyebrow">{t.toolbox}</span><div>{t.capabilities.map(x=><span>{x}</span>)}</div></div></div></div></section>
-    <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="container experience-grid"><div><span class="eyebrow">{t.experienceEyebrow}</span><h2 id="experience-title">{t.experienceTitle}</h2></div><div class="experience-list">{experience.map(item => <article class="experience-entry"><div class="experience-meta"><span>{item.period[locale]}</span><span><bdi>{item.organization}</bdi></span></div><h3>{item.role[locale]}</h3><p>{item.body[locale]}</p></article>)}</div></div></section>
+    <section class="about-section" id="about" aria-labelledby="about-title"><div class="container about-grid"><div><span class="eyebrow">{t.aboutEyebrow}</span><h2 id="about-title">{t.aboutTitle}</h2><div class="about-symbol" dir="ltr" aria-hidden="true">M<span>/</span>F</div></div><div class="about-right"><p class="about-lead">{t.aboutBody}</p><p>{t.aboutSub}</p><ResumeLinks locale={locale} /></div></div></section>
+    <SkillsAndTools locale={locale} />
+    <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="container experience-grid"><div><span class="eyebrow">{t.experienceEyebrow}</span><h2 id="experience-title">{t.experienceTitle}</h2></div><div class="experience-list">{experience.map(item => <ExperienceEntry item={item} locale={locale} />)}</div></div></section>
     <section class="activity-section" id="activity" aria-labelledby="activity-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">{t.activityEyebrow}</span><h2 id="activity-title">{t.activityTitle}</h2></div><p>{t.activityBody}</p></div><GitHubActivity username="Suzry" locale={locale} /></div></section>
-    <section class="contact-section" id="contact"><div class="container contact-inner"><span class="eyebrow">{t.contactEyebrow}</span><h2>{t.contactTitle}</h2><p>{t.contactBody}</p><div class="contact-actions"><a class="button-light" href={site.github} target="_blank" rel="noopener noreferrer">{t.contactAction} <span>↗</span></a>{site.linkedin && <a class="contact-quiet" href={site.linkedin} target="_blank" rel="noopener noreferrer">{t.contactSecondary} ↗</a>}</div><span class="contact-decor" aria-hidden="true">✳</span></div></section>
+    <Contact locale={locale} />
   </main>
   <Footer locale={locale}/>
 </BaseLayout>

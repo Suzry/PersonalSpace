@@ -6,11 +6,10 @@ interface Props { username: string; locale: Locale }
 const { username, locale } = Astro.props;
 const labels = getLabels(locale);
 const profileUrl = `https://github.com/${encodeURIComponent(username)}?tab=overview`;
-// The hosted provider owns the contribution data and rendering in both themes.
+// The hosted provider owns the contribution data and dark calendar rendering.
 // GitHub usernames are case-insensitive; use one canonical provider cache key.
 const account = encodeURIComponent(username.toLowerCase());
 const chartUrl = `https://gh-heat.anishroy.com/api/${account}/svg?theme=green&cellSize=10&cellGap=3&padding=14&fontSize=12&radius=2&borderWidth=0&showLegend=false`;
-const lightChartUrl = `${chartUrl}&darkMode=false&colors=d4dfce,405f49,65866d,96b396,dca27d&bg=%23fafbf6`;
 const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b396,dca27d&bg=%2315221b`;
 ---
 <figure class="github-activity" data-github-activity data-account={account} data-locale={locale} data-total-label={labels.contributionsYear}>
@@ -22,17 +21,7 @@ const darkChartUrl = `${chartUrl}&darkMode=true&colors=213b2d,405f49,65866d,96b3
     <div class="github-calendar-scroll" tabindex="0" role="region" aria-label={labels.contributionChart} dir="ltr">
       <a class="github-chart-link" href={profileUrl}>
         <img
-          class="github-chart github-chart-light"
-          src={lightChartUrl}
-          alt={`${labels.contributionChart}: ${username}`}
-          width="730"
-          height="122"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-        />
-        <img
-          class="github-chart github-chart-dark"
+          class="github-chart"
           src={darkChartUrl}
           alt={`${labels.contributionChart}: ${username}`}
           width="730"

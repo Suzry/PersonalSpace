@@ -1,11 +1,10 @@
 export type Locale = 'en' | 'ar';
 export const site = {
   name: 'Mohammed Fahad',
-  title: 'Software Engineer | Full-Stack Development',
+  title: 'Software Engineer | Full-Stack Developer',
   location: 'Makkah, Saudi Arabia',
   github: 'https://github.com/Suzry',
-  // TODO: Add the exact verified public LinkedIn profile URL before enabling this link.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/mohammed-al-subhi-160aa92a5',
   // Do not publish a personal email address until you choose one for public contact.
   email: '',
   description: 'Software engineer building thoughtful full-stack systems, practical backend services, and products for real people.',
@@ -80,11 +79,20 @@ export const experience = [
   },
   {
     organization: 'Ahyiha',
-    period: { en: '2026 — Present', ar: '2026 — الآن' },
+    period: { en: '2026 — Oct 2026', ar: '2026 — أكتوبر 2026' },
     role: { en: 'Volunteer Software Developer', ar: 'مطوّر برمجيات متطوع' },
     body: {
-      en: 'Contributing to a collaborative Arabic-first platform for a community blood-donation initiative, with work coordinated across product, design, frontend, backend, and content review. Individual module ownership is intentionally left unstated until it is documented.',
-      ar: 'أساهم ضمن فريق تعاوني في منصة عربية لمبادرة مجتمعية للتبرع بالدم، بالتنسيق بين المنتج والتصميم والواجهات والـBackend ومراجعة المحتوى. لم تُنسب ملكية وحدات بعينها إلى مساهمتي قبل توثيقها.',
+      en: 'Contributed to a collaborative Arabic-first platform for a community blood-donation initiative, with work coordinated across product, design, frontend, backend, and content review. Individual module ownership is intentionally left unstated until it is documented.',
+      ar: 'ساهمت ضمن فريق تعاوني في منصة عربية لمبادرة مجتمعية للتبرع بالدم، بالتنسيق بين المنتج والتصميم والواجهات والـBackend ومراجعة المحتوى. لم تُنسب ملكية وحدات بعينها إلى مساهمتي قبل توثيقها.',
+    },
+  },
+  {
+    organization: 'Health Co.',
+    period: { en: 'Jun 2026 — Jul 2026', ar: 'يونيو 2026 — يوليو 2026' },
+    role: { en: 'Oracle APEX Developer Intern', ar: 'متدرب تطوير Oracle APEX' },
+    body: {
+      en: 'On-site internship contributing to the migration and secure re-architecture of a healthcare complaints management system from Node.js/MySQL to Oracle APEX. Implemented data-access controls using PL/SQL, least-privilege database views, authorization schemes, and hospital-level data isolation. Performed gap analysis, metadata verification, and security testing to prevent sensitive data exposure. Maintained full Oracle APEX exports and Git version control for a reliable, recoverable development baseline.',
+      ar: 'تدريب حضوري ساهمت خلاله في ترحيل نظام لإدارة الشكاوى الصحية من Node.js/MySQL إلى Oracle APEX وإعادة تصميم معماريته بأمان. طبّقت ضوابط الوصول إلى البيانات باستخدام PL/SQL وعروض قواعد البيانات وفق مبدأ أقل صلاحية، ومخططات التفويض، وعزل البيانات على مستوى المستشفيات. أجريت تحليل الفجوات والتحقق من البيانات الوصفية واختبارات الأمان لمنع كشف البيانات الحساسة، وحافظت على التصديرات الكاملة لتطبيق Oracle APEX وإدارة الإصدارات عبر Git لتوفير أساس تطوير موثوق وقابل للاستعادة.',
     },
   },
 ] as const;

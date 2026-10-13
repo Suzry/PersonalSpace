@@ -8,16 +8,16 @@ type Props = {
 };
 
 const { project, locale } = Astro.props;
-const { main, branch } = project.architecture;
+const { main, branch, notes } = project.architecture;
 const branchSourceIndex = main.findIndex((node) => node.id === branch.from);
 const branchColumn = Math.max(branchSourceIndex, 0) * 2 + 1;
 const diagramTitleId = `${project.slug}-architecture-title`;
 const title = locale === 'ar' ? 'المعمارية التقنية' : 'Architecture';
 const summary = locale === 'ar' ? 'تدفق مبسط للنظام' : 'Simplified system flow';
 const branchSource = main[Math.max(branchSourceIndex, 0)];
-const branchNote = locale === 'ar'
+const branchNote = branch.note?.[locale] ?? (locale === 'ar'
   ? `متصل من ${branchSource.label.ar}`
-  : `Connected from ${branchSource.label.en}`;
+  : `Connected from ${branchSource.label.en}`);
 const horizontalArrow = locale === 'ar' ? '←' : '→';
 ---
 
@@ -56,8 +56,14 @@ const horizontalArrow = locale === 'ar' ? '←' : '→';
     ))}
   </div>
 </figure>
+{notes && <div class="architecture-notes">{notes.map(note => <article><h3>{note.title[locale]}</h3><p>{note.body[locale]}</p></article>)}</div>}
 
 <style>
+  .architecture-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 32px; margin-top:30px; }
+  .architecture-notes article { border-top:1px solid var(--line); padding-top:18px; }
+  .architecture-notes h3 { font:500 12px/1.6 var(--mono); color:var(--ink); margin:0 0 10px; }
+  .architecture-notes p { font-size:14px; line-height:1.85; color:var(--muted); margin:0; }
+  @media(max-width:760px) { .architecture-notes { grid-template-columns:1fr; gap:22px; } }
   .architecture-diagram {
     margin: 38px 0 0;
     padding: clamp(23px, 4vw, 34px);

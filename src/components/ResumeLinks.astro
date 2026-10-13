@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../data/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === 'ar';
+const resumeUrl = '/documents/Mohammed-Al-Subhi-CV.pdf?v=073f3d9b2a54';
+---
+<section class="resume-card" aria-labelledby="resume-title">
+  <div class="resume-heading">
+    <svg class="resume-icon" width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M14 1H2v26h20V9L14 1Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v8h8M6 15h12M6 20h9" stroke="currentColor" stroke-width="1.5"/></svg>
+    <div>
+      <h3 id="resume-title">{ar ? 'السيرة الذاتية' : 'Curriculum vitae'}</h3>
+      <span class="resume-meta">{ar ? 'PDF · صفحتان' : 'PDF · 2 pages'}</span>
+    </div>
+  </div>
+  <div class="resume-actions">
+    <a class="resume-view" href="/cv/">{ar ? 'عرض السيرة كاملة' : 'View full CV'}<span aria-hidden="true">↗</span></a>
+    <a class="resume-download" href={resumeUrl} download="Mohammed-Al-Subhi-CV.pdf">{ar ? 'تحميل السيرة' : 'Download CV'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <p class="resume-note">{ar ? 'مستمر في التطوّر، والجاي أفضل.' : 'Still growing. The best is yet to come.'}</p>
+</section>
+
+<style>
+  .resume-card { margin-top: 34px; padding: 24px; border: 1px solid var(--line); background: var(--paper); }
+  .resume-heading { display: flex; align-items: center; gap: 16px; }
+  .resume-icon { color: var(--rust); flex-shrink: 0; }
+  .resume-heading h3 { font-size: 19px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; }
+  .resume-meta { display: block; margin-top: 5px; color: var(--muted); font: 10px/1.6 var(--mono); letter-spacing: .04em; }
+  .resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 22px; }
+  .resume-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 44px; font-size: 13px; font-weight: 500; }
+  .resume-view { padding: 10px 18px; background: var(--rust); color: var(--on-accent); border: 1px solid var(--rust); }
+  .resume-view:hover { background: var(--ink); border-color: var(--ink); }
+  .resume-download { border-bottom: 1px solid var(--line); }
+  .resume-download:hover { color: var(--rust); border-color: var(--rust); }
+  .resume-card .resume-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  @media (max-width: 420px) { .resume-card { padding: 20px; } .resume-actions { gap: 12px 18px; } }
+</style>

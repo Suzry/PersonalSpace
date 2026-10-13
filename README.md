@@ -1,13 +1,13 @@
 # PersonalSpace
 
-An English-only Astro portfolio for Mohammed Fahad, focused on full-stack software engineering. The MF / Connected Systems design uses a dark graphite/forest palette, copper accents, and IBM Plex typography. The homepage lives at `/`, with dedicated case studies for Roomify, Ahyiha, and Exampulse at `/work/<slug>`.
+An English-only Astro portfolio for Mohammed Fahad, focused on full-stack software engineering. The site uses a dark forest palette, copper accents, IBM Plex typography, and personal Memoji assets. The homepage lives at `/`, with case studies for Roomify, Ahyiha, Chess × ChatGPT, and Exampulse at `/work/<slug>`. The full CV viewer lives at `/cv/`.
 
 ## Run locally
 
-Use Node.js 22.18+ (or Node.js 24 LTS) and npm.
+Use Node.js 24.12.0 (pinned in `.nvmrc`) and npm. The application requires Node.js 22.18 or newer.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -25,22 +25,47 @@ npm run preview  # Serve dist/ locally
 - `src/data/site.ts` contains identity, navigation, experience, capability, and contact copy.
 - `src/data/projects.ts` is the typed source for case-study content. Prior translations remain in source data but are not published.
 - `src/pages/work/[slug].astro` generates the English project routes. Arabic routes and language-switch links have been removed.
-- `src/components/ProjectVisual.astro` renders verified, bilingual project captures from `public/projects/`, including explicit demo-data labels.
-- `src/components/ThemeToggle.astro` preserves the local light/dark preference.
+- `src/components/ProjectVisual.astro` renders project captures and the explicitly labelled chess illustration from `public/projects/`.
+- `src/components/ProjectStory.astro` renders the chess project's personal story and rating card.
+- `src/data/skills.ts` contains skills and tools.
+- `public/images/memoji/restored/` contains the active transparent Memoji assets; source JPGs remain in its backup directory.
+- `public/documents/` contains the current CV and its page previews.
 - `src/components/GitHubActivity.astro` embeds the public GitHub activity chart with a profile-link fallback.
 - `src/styles/global.css` contains the shared responsive and RTL-aware design system.
 - `src/styles/signature.css` supplies the current MF palette, IBM typography, and responsive presentation over that base.
-- `src/components/Hero.astro` renders the hero and connected-layers motif.
+- `src/components/Hero.astro` renders the headline and Memoji portrait.
 - `src/components/ArchitectureDiagram.astro` shares accessible project system diagrams.
 
-The default theme is dark, independent of the operating system. An explicit user choice persists in `personalspace-signature-theme`; older theme preferences do not override the new default. IBM Plex Sans and Mono load through Google Fonts with `display=swap`; Arabic fonts are no longer requested. Each family has system fallbacks. Real project screenshots keep their original colors and original project languages.
+The site is dark-only. IBM Plex Sans and Mono load through Google Fonts with `display=swap` and system fallbacks. Real project screenshots retain their original colors and languages. Mobile navigation, expandable experience descriptions, and the CV viewer support keyboard interaction.
 
 ## Publishing checklist
 
 1. Keep Roomify analytics labelled as demo/synthetic and generate Exampulse visuals only from `demo-seed` data.
 2. Confirm individual module ownership wording for Ahyiha before making it more specific.
-3. Add an approved public LinkedIn URL or professional email only in `src/data/site.ts`.
-4. Set Astro's `site` option in `astro.config.mjs` only after the production domain is confirmed. Canonical and absolute Open Graph URLs are intentionally omitted until then.
-5. Run `npm run build`, inspect the homepage and case studies at mobile and desktop widths, and test keyboard navigation and both color themes.
+3. Keep the approved LinkedIn URL in `src/data/site.ts`; add a professional email only when supplied by the owner.
+4. Set the `SITE_URL` environment variable to the confirmed production URL. Astro uses it for canonical and absolute Open Graph URLs. It is optional for local development.
+5. Run `npm run build`, inspect the homepage, case studies, and CV at mobile and desktop widths, and test keyboard navigation.
 
-The static `dist/` output is suitable for Cloudflare Pages, Vercel, or another static host. No deployment configuration is included, and this repository is not deployed automatically.
+## Cloudflare Pages
+
+Connect the private `Suzry/PersonalSpace` GitHub repository in Cloudflare Pages:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | Repository root |
+| Node version | `24.12.0`, from `.nvmrc` |
+| Production `SITE_URL` | Confirmed Pages URL or custom domain |
+
+Git integration can deploy pushes while the source repository remains private.
+No SSR adapter, Pages Functions, database, or new dependency is required.
+Do not create a Direct Upload project if Git integration is the intended workflow.
+
+After deployment, verify `/`, all four `/work/<slug>` routes, `/cv/`, the PDF
+download, Memoji images, and the missing-page response on the actual HTTPS URL.
+If a custom domain is added later, update production `SITE_URL` and rebuild.
+
+References: [Astro on Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/), [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), and [Node version configuration](https://developers.cloudflare.com/pages/configuration/build-image/).

@@ -1,0 +1,63 @@
+/* A personal introduction, using the existing M/F palette and type system. */
+.hero-personal .signature-hero-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  padding-block: 52px 62px;
+}
+.hero-identity { margin: 0; min-width: 0; align-self: center; }
+.identity-portrait { position: relative; isolation: isolate; max-width: 450px; margin-inline: auto; }
+.identity-mark {
+  position: absolute; z-index: -1; inset: 10% 0 auto; text-align: center;
+  color: var(--line); opacity: .5; font: 500 clamp(160px, 20vw, 270px)/1 var(--sans);
+  letter-spacing: -.09em; user-select: none;
+}
+.identity-mark > span { color: var(--rust); opacity: .45; font-weight: 400; }
+.identity-portrait .memoji { position: relative; animation: memoji-arrive 700ms cubic-bezier(.2,.65,.3,1) both; }
+.identity-hello {
+  position: absolute; inset-block-start: 4%; inset-inline-end: 0;
+  font: 400 15px/1.4 var(--mono); letter-spacing: -.04em; color: var(--rust);
+  transform: rotate(7deg); pointer-events: none;
+}
+.identity-hello > span { display: block; font: 400 34px/1 var(--sans); margin-top: 6px; }
+.identity-caption { display: flex; align-items: center; gap: 15px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: -12px; position: relative; }
+.identity-caption-index { align-self: flex-start; color: var(--rust); font: 400 11px/1.6 var(--mono); }
+.identity-caption-label { display: block; color: var(--muted); font: 400 9px/1.6 var(--mono); letter-spacing: .08em; }
+.identity-name { display: block; margin-top: 5px; font: 500 23px/1.4 var(--sans); letter-spacing: -.02em; }
+.hero-disciplines { color: var(--muted); font-size: 9px; letter-spacing: .08em; }
+.contact-personal-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: center; gap: clamp(32px, 6vw, 90px); }
+.contact-memoji { min-width: 0; text-align: center; }
+.contact-memoji > span { display: block; max-width: 205px; margin: 4px auto 0; color: var(--muted); font: 400 11px/1.8 var(--mono); }
+[lang='ar'] .identity-caption-label, [lang='ar'] .identity-name, [lang='ar'] .identity-hello, [lang='ar'] .hero-disciplines { letter-spacing: 0; }
+[dir='rtl'] .identity-hello { transform: rotate(-7deg); }
+[dir='rtl'] .identity-hello > span { transform: scaleX(-1); }
+@keyframes memoji-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero-personal .signature-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 24px; }
+  .hero-personal h1 { font-size: clamp(38px, 4.5vw, 48px); }
+  .identity-hello { font-size: 12px; }
+  .identity-caption-label { font-size: 8px; }
+  .identity-name { font-size: 21px; }
+}
+@media (max-width: 760px) {
+  .hero-personal .signature-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 22px 24px; }
+  .hero-identity { grid-row: 1; display: flex; align-items: center; gap: 18px; }
+  .identity-portrait { width: 112px; flex-shrink: 0; margin: 0; }
+  .identity-mark { font-size: 86px; inset-block-start: 15%; }
+  .identity-hello { display: none; }
+  .identity-caption { flex: 1; gap: 0; border: 0; margin: 0; padding: 0; }
+  .identity-caption-index { display: none; }
+  .identity-caption-label { font-size: 8px; max-width: 150px; }
+  .identity-name { font-size: 22px; }
+  .hero-personal h1 { font-size: clamp(34px, 9vw, 40px); }
+  .hero-personal .hero-lower { margin-top: 18px; }
+  .hero-personal .hero-actions { margin-top: 20px; }
+  .hero-personal .button-dark { padding-inline: 16px; gap: 16px; font-size: 12px; }
+  .hero-personal .button-quiet { font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; }
+  .hero-disciplines { display: none; }
+  .hero-personal .hero-footer { min-height: 56px; }
+  .contact-personal-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .contact-memoji { grid-row: 1; display: flex; align-items: center; gap: 15px; text-align: start; }
+  .contact-memoji .memoji { width: 96px; flex-shrink: 0; }
+  .contact-memoji > span { margin: 0; max-width: 165px; }
+}
+@media (prefers-reduced-motion: reduce) { .identity-portrait .memoji { animation: none; } }

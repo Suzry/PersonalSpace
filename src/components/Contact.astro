@@ -1,0 +1,22 @@
+---
+import { site, ui, type Locale } from '../data/site';
+import Memoji from './Memoji.astro';
+import '../styles/memoji.css';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+<section class="contact-section contact-personal" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-personal-grid">
+    <div class="contact-inner">
+      <span class="eyebrow">{t.contactEyebrow}</span>
+      <h2 id="contact-title">{t.contactTitle}</h2>
+      <p>{t.contactBody}</p>
+      <div class="contact-actions">
+        <a class="button-light" href={site.github} target="_blank" rel="noopener noreferrer">{t.contactAction} <span aria-hidden="true">↗</span></a>
+        {site.linkedin && <a class="contact-quiet" href={site.linkedin} target="_blank" rel="noopener noreferrer">{t.contactSecondary} ↗</a>}
+      </div>
+    </div>
+    <div class="contact-memoji"><Memoji expression="call-me" /><span aria-hidden="true">{locale === 'ar' ? 'كل فكرة تبدأ بمحادثة.' : 'Good things start with a conversation.'}</span></div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <title>Chess × ChatGPT — from games to context</title>
+  <desc>Project illustration showing a knight, chessboard, and the verified data flow. This is not a screenshot of an application.</desc>
+  <defs>
+    <pattern id="board" width="108" height="108" patternUnits="userSpaceOnUse"><path fill="#24382e" d="M0 0h54v54H0zM54 54h54v54H54z"/><path fill="#17281f" d="M54 0h54v54H54zM0 54h54v54H0z"/></pattern>
+    <linearGradient id="piece" x1="175" y1="195" x2="350" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#eeeade"/><stop offset="1" stop-color="#adb8aa"/></linearGradient>
+  </defs>
+  <path fill="#101b15" d="M0 0h1200v750H0z"/>
+  <path fill="#14251b" d="M0 0h490v750H0z"/>
+  <rect x="34" y="141" width="432" height="432" rx="2" fill="url(#board)"/>
+  <rect x="34.5" y="141.5" width="431" height="431" stroke="#46634f" stroke-opacity=".5"/>
+  <g transform="translate(73 159) scale(.82)">
+    <ellipse cx="217" cy="458" rx="140" ry="20" fill="#08120c" opacity=".55"/>
+    <path d="M111 408h214l18 30H93l18-30Z" fill="url(#piece)"/>
+    <path d="M146 397c0-58 43-106 91-135 18-11 30-22 29-35-1-12-13-17-23-13l-72 27-55-22 20-44 63-70 14-51 32 24 45-16 15 60c52 33 70 85 58 139-9 40-33 71-46 136H146Z" fill="url(#piece)"/>
+    <path d="m199 105 14-51 32 24-12 32M171 241l72-27M147 379h173" stroke="#586e5d" stroke-width="7" stroke-linecap="round"/>
+    <path d="m256 139 14 6" stroke="#263c2e" stroke-width="10" stroke-linecap="round"/>
+    <path d="m124 208 33-10" stroke="#586e5d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g font-family="monospace" fill="#91a497" font-size="15" letter-spacing="2">
+    <text x="35" y="77">03 / A PERSONAL PROJECT</text>
+    <text x="35" y="619">THE BOARD WAS THE STARTING POINT.</text>
+    <text x="545" y="77">CHESS × CHATGPT</text>
+  </g>
+  <path d="M490 40v670" stroke="#324237"/>
+  <g font-family="Arial, sans-serif" fill="#ecece2" font-size="66" letter-spacing="-2">
+    <text x="544" y="202">Your games.</text>
+    <text x="544" y="278" fill="#d69a76">More context.</text>
+  </g>
+  <text x="546" y="330" fill="#9eafa3" font-family="Arial, sans-serif" font-size="23">A small bridge for the questions after a game.</text>
+  <path d="M545 378h594" stroke="#324237"/>
+  <g font-family="monospace" font-size="18">
+    <text x="547" y="426" fill="#d69a76">GET</text>
+    <text x="600" y="426" fill="#d7dfd4">/api/latest?timeClass=rapid</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="23">
+    <text x="546" y="492" fill="#ecece2">Chess.com</text>
+    <text x="700" y="492" fill="#d69a76">→</text>
+    <text x="750" y="492" fill="#ecece2">JSON</text>
+    <text x="851" y="492" fill="#d69a76">→</text>
+    <text x="900" y="492" fill="#ecece2">ChatGPT</text>
+  </g>
+  <g font-family="monospace" fill="#9eafa3" font-size="16">
+    <text x="546" y="536">Original PGN · SAN moves · Player context</text>
+    <text x="546" y="567">Scheduled sync · Change detection</text>
+  </g>
+  <path d="M545 612h594" stroke="#324237"/>
+  <g font-family="monospace" fill="#91a497" font-size="14" letter-spacing="1">
+    <text x="546" y="652">TYPESCRIPT / HONO / CLOUDFLARE WORKERS</text>
+  </g>
+</svg>

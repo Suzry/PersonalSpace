@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../data/site';
+interface Props {
+  item: { organization: string; period: Record<Locale, string>; role: Record<Locale, string>; body: Record<Locale, string> };
+  locale: Locale;
+}
+const { item, locale } = Astro.props;
+const body = item.body[locale];
+const boundary = body.search(/[.!?]\s/u);
+const intro = boundary === -1 ? body : body.slice(0, boundary + 1);
+const rest = boundary === -1 ? '' : body.slice(boundary + 1).trim();
+---
+<article class="experience-entry">
+  <div class="experience-meta"><span>{item.period[locale]}</span><span><bdi>{item.organization}</bdi></span></div>
+  <h3>{item.role[locale]}</h3>
+  <div class="experience-copy">
+    <p class="experience-intro">{intro}</p>
+    {rest && <details class="experience-details" open>
+      <summary>
+        <span class="details-closed">{locale === 'ar' ? 'عرض التفاصيل' : 'Read more'}</span>
+        <span class="details-open">{locale === 'ar' ? 'إخفاء التفاصيل' : 'Show less'}</span>
+        <span class="details-toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="experience-rest">{rest}</p>
+    </details>}
+  </div>
+</article>
+
+<style>
+  .experience-copy { margin-top: 18px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+  .experience-copy p { display: inline; margin: 0; font: inherit; }
+  .experience-details { display: inline; }
+  summary { display: none; }
+  @media (max-width: 760px) {
+    .experience-copy { font-size: 16px; line-height: 1.75; }
+    .experience-copy p, .experience-details { display: block; }
+    summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; color: var(--rust); font-size: 13px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .details-toggle { width: 8px; height: 8px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+    .details-open { display: none; }
+    [open] .details-open { display: inline; }
+    [open] .details-closed { display: none; }
+    [open] .details-toggle { transform: translateY(2px) rotate(225deg); }
+    .experience-copy .experience-rest { margin-top: 8px; }
+  }
+</style>
+
+<script>
+  const compactExperience = window.matchMedia('(max-width: 760px)');
+  const updateExperience = () => {
+    document.querySelectorAll<HTMLDetailsElement>('.experience-details').forEach((details) => {
+      details.open = !compactExperience.matches;
+    });
+  };
+  updateExperience();
+  compactExperience.addEventListener('change', updateExperience);
+</script>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { existsSync } from 'node:fs';
 import { validatePortfolio, type Portfolio } from '../src/lib/portfolio.ts';
 import { projects } from '../src/data/projects.ts';
 import { experience, site, ui } from '../src/data/site.ts';
@@ -34,10 +35,11 @@ test('writing rejects invalid dates instead of silently normalizing them', () =>
 });
 
 test('the published case-study set and repository links stay intentional', () => {
-  assert.deepEqual(projects.map(({ slug }) => slug), ['roomify', 'ahyiha', 'exampulse']);
+  assert.deepEqual(projects.map(({ slug }) => slug), ['roomify', 'ahyiha', 'chess-chatgpt', 'exampulse']);
   assert.deepEqual(projects.map(({ github }) => github), [
     'https://github.com/yqwz1/roomify-hotel-management',
     'https://github.com/yqwz1/ahyeha',
+    'https://github.com/Suzry/chess-chatgpt-bridge',
     'https://github.com/Suzry/exampulse',
   ]);
   for (const project of projects) {
@@ -56,6 +58,7 @@ test('the published case-study set and repository links stay intentional', () =>
     }
     for (const media of project.media) {
       assert.match(media.src, new RegExp(`^/projects/${project.slug}/`));
+      assert.ok(existsSync(new URL(`../public${media.src}`, import.meta.url)), `Missing static asset: ${media.src}`);
       assert.ok(media.alt.en.trim());
       assert.ok(media.alt.ar.trim());
       assert.ok(media.width > 0 && media.height > 0);
@@ -64,9 +67,9 @@ test('the published case-study set and repository links stay intentional', () =>
 });
 
 test('publication defaults do not expose unapproved contact or domain data', () => {
-  assert.equal(site.title, 'Software Engineer | Full-Stack Development');
+  assert.equal(site.title, 'Software Engineer | Full-Stack Developer');
   assert.equal(site.email, '');
-  assert.equal(site.linkedin, '');
+  assert.equal(site.linkedin, 'https://www.linkedin.com/in/mohammed-al-subhi-160aa92a5');
 });
 
 test('final editorial copy and experience remain explicit and evidence-scoped', () => {
@@ -74,7 +77,7 @@ test('final editorial copy and experience remain explicit and evidence-scoped', 
   assert.equal(ui.en.heroB, 'From idea to implementation.');
   assert.equal(ui.ar.heroA, 'أبني أنظمة برمجية متكاملة.');
   assert.equal(ui.ar.heroB, 'من الفكرة إلى التنفيذ.');
-  assert.deepEqual(experience.map(({ organization }) => organization), ['TechWin', 'Ahyiha']);
+  assert.deepEqual(experience.map(({ organization }) => organization), ['TechWin', 'Ahyiha', 'Health Co.']);
   assert.match(experience[0].body.en, /learning path/i);
   assert.match(experience[1].body.en, /ownership is intentionally left unstated/i);
 });
