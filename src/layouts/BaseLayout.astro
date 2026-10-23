@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import '../styles/signature.css';
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
   description?: string;
 }
 const { title = site.title, description = site.description } = Astro.props;
+// Collect visits only on the Vercel production deployment.
+const analyticsEnabled = process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production';
 const currentUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const ogImage = Astro.site ? new URL('/og-cover.png', Astro.site).toString() : '/og-cover.png';
 const imageAlt = `${site.name} — Building software, end to end.`;
@@ -48,5 +51,6 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    {analyticsEnabled && <Analytics mode="production" />}
   </body>
 </html>
