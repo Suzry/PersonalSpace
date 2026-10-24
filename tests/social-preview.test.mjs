@@ -31,7 +31,7 @@ test('built pages expose one complete social card in raw HTML without running Ja
     }
     assert.equal(meta.get('og:type'), 'website');
     assert.equal(meta.get('twitter:card'), 'summary_large_image');
-    assert.equal(meta.get('og:image'), `${origin}/og-cover.png`);
+    assert.equal(meta.get('og:image'), `${origin}/og-cover.png?v=monogram-m`);
     assert.equal(meta.get('og:image:secure_url'), meta.get('og:image'));
     assert.equal(meta.get('twitter:image'), meta.get('og:image'));
     assert.equal(meta.get('og:image:type'), 'image/png');

@@ -1,4 +1,4 @@
-/* A personal introduction, using the existing M/F palette and type system. */
+/* A personal introduction, using the existing palette and type system. */
 .hero-personal .signature-hero-grid {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 64px);
@@ -11,7 +11,6 @@
   color: var(--line); opacity: .5; font: 500 clamp(160px, 20vw, 270px)/1 var(--sans);
   letter-spacing: -.09em; user-select: none;
 }
-.identity-mark > span { color: var(--rust); opacity: .45; font-weight: 400; }
 .identity-portrait .memoji { position: relative; animation: memoji-arrive 700ms cubic-bezier(.2,.65,.3,1) both; }
 .identity-hello {
   position: absolute; inset-block-start: 4%; inset-inline-end: 0;

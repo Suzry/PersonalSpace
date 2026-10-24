@@ -1,6 +1,6 @@
 # PersonalSpace
 
-An English-only Astro portfolio for Mohammed Fahad, focused on full-stack software engineering. The site uses a dark forest palette, copper accents, IBM Plex typography, and personal Memoji assets. The homepage lives at `/`, with case studies for Roomify, Ahyiha, Chess × ChatGPT, and Exampulse at `/work/<slug>`. The full CV viewer lives at `/cv/`.
+An English-only Astro portfolio for Mohammed, focused on full-stack software engineering. The site uses a dark forest palette, copper accents, IBM Plex typography, and personal Memoji assets. The homepage lives at `/`, with case studies for Roomify, Ahyiha, Chess × ChatGPT, and Exampulse at `/work/<slug>`. The full CV viewer lives at `/cv/`.
 
 ## Run locally
 

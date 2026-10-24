@@ -11,7 +11,8 @@ const { title = site.title, description = site.description } = Astro.props;
 // Collect visits only on the Vercel production deployment.
 const analyticsEnabled = process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production';
 const currentUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const ogImage = Astro.site ? new URL('/og-cover.png', Astro.site).toString() : '/og-cover.png';
+const ogImagePath = '/og-cover.png?v=monogram-m';
+const ogImage = Astro.site ? new URL(ogImagePath, Astro.site).toString() : ogImagePath;
 const imageAlt = `${site.name} — Building software, end to end.`;
 const fontUrl = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
 ---

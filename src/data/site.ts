@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'ar';
 export const site = {
-  name: 'Mohammed Fahad',
+  name: 'Mohammed',
   title: 'Software Engineer | Full-Stack Developer',
   location: 'Makkah, Saudi Arabia',
   github: 'https://github.com/Suzry',

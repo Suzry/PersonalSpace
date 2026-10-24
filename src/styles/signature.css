@@ -31,7 +31,6 @@ pre { max-width: 100%; overflow-x: auto; padding: 24px; background: var(--paper)
 .site-header, [data-theme='dark'] .site-header { border-color: var(--line); }
 .header-inner { height: 98px; gap: 24px; }
 .monogram { display: inline-flex; align-items: baseline; font: 600 31px/1 var(--sans); letter-spacing: -.06em; }
-.monogram-slash { color: var(--rust); padding-inline: 3px; font-weight: 400; }
 .mark-name { font: 500 9px/1.5 var(--mono); letter-spacing: .08em; }
 .site-mark { gap: 18px; }
 .desktop-nav { gap: 28px; }
@@ -99,7 +98,6 @@ pre { max-width: 100%; overflow-x: auto; padding: 24px; background: var(--paper)
 .project-visual figcaption { background: #0d1512; color: #f0f2ea; backdrop-filter: none; letter-spacing: 0; }
 .demo-badge { background: #dca27d; color: #0d1512; box-shadow: none; line-height: 1.5; letter-spacing: .04em; }
 .about-symbol { font-size: clamp(120px, 13vw, 200px); font-weight: 500; letter-spacing: -.085em; margin-top: 42px; color: var(--ink); }
-.about-symbol span { padding: 0 8px; color: var(--rust); font-weight: 400; }
 .about-right p, [data-theme='dark'] .about-right p { color: var(--muted); }
 .about-right .about-lead, [data-theme='dark'] .about-right .about-lead { color: var(--ink); font-size: 21px; font-weight: 400; line-height: 1.8; }
 .experience-entry { border-color: var(--line); }
